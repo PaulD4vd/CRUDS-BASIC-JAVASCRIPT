@@ -1,3 +1,5 @@
+let total_produk = 0;
+
 const validasi_kategori = ["makanan", "minuman", "bumbu"];
 
 const readLine = require("readline");
@@ -65,7 +67,7 @@ const buat_produk = () => {
 
                                 console.log("Produk berhasil ditambahkan");
 
-                                callback();
+                                // callback();
                             } else {
                                 console.log("Harus berupa bilangan bulat !");
                             };
@@ -91,29 +93,41 @@ const buat_produk = () => {
 // read 
 const lihat_produk = (value) => {
     for (isi_produk of value) {
-        console.log(isi_produk.id);
+        total_produk += 1
+        console.log(`
+===========================
+Id Produk\t: ${isi_produk.id}
+Nama Produk\t: ${isi_produk.nama}
+Kategori\t: ${isi_produk.detail.kategori}
+Harga\t\t: ${isi_produk.detail.harga}
+Total Stok\t: ${isi_produk.detail.stok}`);
+console.log("===========================");    
     }
-
-    callback();
+    return `Total produk ${total_produk}`;
+    
+    // callback();
 }
 
-const runtime_utama = (buat_produk, lihat_produk) => {
-    input.question("satu dan dua: ", (opsi) => {
 
-        if (opsi === "1") {
-            buat_produk(() => runtime_utama(buat_produk, lihat_produk));
+console.log(lihat_produk(produk));
 
-        } else if (opsi === "2") {
-            lihat_produk(produk);
-            runtime_utama(buat_produk, lihat_produk);
+// const runtime_utama = (buat_produk, lihat_produk) => {
+//     input.question("satu dan dua: ", (opsi) => {
 
-        } else if (opsi === "3") {
-            input.close();
-        }
+//         if (opsi === "1") {
+//             buat_produk(() => runtime_utama(buat_produk, lihat_produk));
 
-    });
-};
+//         } else if (opsi === "2") {
+//             lihat_produk(produk);
+//             runtime_utama(buat_produk, lihat_produk);
 
-runtime_utama(buat_produk, lihat_produk);
+//         } else if (opsi === "3") {
+//             input.close();
+//         }
 
-runtime_utama(buat_produk, lihat_produk);
+//     });
+// };
+
+// runtime_utama(buat_produk, lihat_produk);
+
+// runtime_utama(buat_produk, lihat_produk);
