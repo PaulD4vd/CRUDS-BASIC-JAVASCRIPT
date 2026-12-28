@@ -109,25 +109,50 @@ console.log("===========================");
 }
 
 
-console.log(lihat_produk(produk));
+// update 
+const update = (value) => {
+    console.log("============ UPDATE STOK ===========")
+    for (let i = 0; i < value.length; i++) {
+        let akses_id = `[${value[i].id}] ${value[i].nama}\tHarga: ${value[i].detail.harga} Stok: ${value[i].detail.stok}`;
 
-// const runtime_utama = (buat_produk, lihat_produk) => {
-//     input.question("satu dan dua: ", (opsi) => {
+        console.log(akses_id);
+    }
+    input.question("\nMasukkan ID yang ingin diubah:\t", (perubahan_id) => {
+        let index = Number(perubahan_id) - 1;
+        if (!Number.isNaN(Number(perubahan_id)) && Number(perubahan_id) >= 1 && Number(perubahan_id) <= produk.length){
+            
+            console.log(`Ubah Produk: ${value[index].nama} | Harga: ${value[index].detail.harga} | Stok: ${value[index].detail.stok}`)
+        } else {
+            console.log("ID Tidak valid");
+            return;
+        }
 
-//         if (opsi === "1") {
-//             buat_produk(() => runtime_utama(buat_produk, lihat_produk));
+        input.question("Masukkan Harga Baru: ", (harga_baru) => {
+            if (Number.isNaN(Number(harga_baru)) && Number(harga_baru) >= 1) {
+                console.log("Harga Tidak Valid")
+                return;
+            };
 
-//         } else if (opsi === "2") {
-//             lihat_produk(produk);
-//             runtime_utama(buat_produk, lihat_produk);
+            input.question("Masukkan Stok Baru: ", (stok_baru) => {
+                if (Number.isNaN(Number(stok_baru)) && Number(stok_baru) >= 1) {
+                    console.log("Stok Tidak Valid")
+                    return;
+                };
+                console.log("==================================")
+                console.log(`Harga Baru: ${harga_baru}`);
+                console.log(`Stok Baru: ${stok_baru}`);
 
-//         } else if (opsi === "3") {
-//             input.close();
-//         }
+                const kirim_data = (harga_baru, stok_baru) => {
+                    value[index].detail.harga = harga_baru;
+                    value[index].detail.stok = stok_baru;
 
-//     });
-// };
+                    console.log(`\n[${value[i].id}] Harga baru: ${value[index].nama} | Harga: ${value[index].detail.harga} | Stok: ${value[index].detail.stok}`)
+                }
 
-// runtime_utama(buat_produk, lihat_produk);
+                kirim_data(harga_baru, stok_baru);
+            });
+        });
+    });
+}
 
-// runtime_utama(buat_produk, lihat_produk);
+update(produk)
